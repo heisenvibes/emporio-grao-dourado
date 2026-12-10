@@ -49,7 +49,7 @@ function abrirProduto(id = null) {
     $("#produto-id").value = p.id; $("#nome").value = p.nome; $("#categoria").value = p.categoria;
     $("#quantidade").value = p.quantidade; $("#minimo").value = p.minimo; $("#preco").value = p.preco;
   }
-  const sel=$("#fornecedor");sel.replaceChildren(new Option("Sem fornecedor",""));fornecedores.forEach(f=>sel.add(new Option(f.nome,f.id)));const atual=produtos.find(p=>String(p.id)===String(id));$("#codigo").value=atual?.codigo||"";$("#validade").value=atual?.validade||"";sel.value=atual?.fornecedor||"";
+  const sel=$("#fornecedor");sel.replaceChildren(new Option("Sem fornecedor",""));fornecedores.forEach(f=>sel.add(new Option(f.nome,f.id)));const atual=produtos.find(p=>String(p.id)===String(id));$("#codigo").value=atual?.codigo||"";$("#ncm").value=atual?.ncm||"";mostrarNcm(false);$("#validade").value=atual?.validade||"";sel.value=atual?.fornecedor||"";
   $("#preco-venda").value=atual?.precoVenda??""; $("#modal-produto").hidden = false; $("#nome").focus();
 }
 function fecharProduto() { $("#modal-produto").hidden = true; }
@@ -60,7 +60,8 @@ async function salvarProduto(evento) {
   evento.preventDefault();
   const id = $("#produto-id").value;
   const dados = {nome:$("#nome").value.trim(),categoria:$("#categoria").value,quantidade:Number($("#quantidade").value),minimo:Number($("#minimo").value),preco:Number($("#preco").value)};
-  Object.assign(dados,{precoVenda:Number($("#preco-venda").value),codigo:$("#codigo").value.trim(),validade:$("#validade").value,fornecedor:$("#fornecedor").value});
+  Object.assign(dados,{precoVenda:Number($("#preco-venda").value),codigo:$("#codigo").value.trim(),ncm:$("#ncm").value.trim(),validade:$("#validade").value,fornecedor:$("#fornecedor").value});
+  if(dados.ncm && !/^\d{8}$/.test(dados.ncm))return alert("Informe um NCM de 8 dígitos.");
   if(dados.codigo && produtos.some(p=>p.codigo===dados.codigo && String(p.id)!==id))return alert("Código já cadastrado.");
   if (!dados.nome || !dados.categoria || Object.values(dados).filter(v => typeof v === "number").some(v => !Number.isFinite(v) || v < 0)) return alert("Confira os dados do produto.");
   if (id) {
@@ -79,10 +80,10 @@ async function excluirProduto(id) {
 }
 function preencherTabela(tbody, lista, modo) {
   tbody.replaceChildren();
-  if (!lista.length) { vazio(tbody,modo === "produtos" ? 7 : 4, "Nenhum produto encontrado."); return; }
+  if (!lista.length) { vazio(tbody,modo === "produtos" ? 8 : 4, "Nenhum produto encontrado."); return; }
   lista.forEach(p => {
     const tr = document.createElement("tr"); celula(tr,p.nome); celula(tr,p.categoria); celula(tr,numero(p.quantidade));
-    if (modo === "produtos") { celula(tr,numero(p.minimo)); celula(tr,dinheiro(p.preco)); }
+    if (modo === "produtos") { celula(tr,numero(p.minimo)); celula(tr,dinheiro(p.preco)); celula(tr,p.ncm||"—"); }
     etiqueta(celula(tr,""),estado(p));
     if (modo === "produtos") { const td = celula(tr,""); const a = document.createElement("div"); a.className = "actions"; a.append(botao("Editar","editar",p.id),botao("Excluir","excluir",p.id,true)); td.append(a); }
     tbody.append(tr);
@@ -99,7 +100,7 @@ function atualizarTela() {
   $("#stat-reposicao").textContent = baixos.filter(p => !reposicoes.some(id => String(id) === String(p.id))).length;
   preencherTabela($("#tabela-recentes"),produtos.slice(-5).reverse(),"recentes");
   const busca = $("#busca-produtos").value.trim().toLocaleLowerCase("pt-BR");
-  preencherTabela($("#tabela-produtos"),produtos.filter(p => `${p.nome} ${p.categoria}`.toLocaleLowerCase("pt-BR").includes(busca) && (!$("#filtro-categoria").value || p.categoria === $("#filtro-categoria").value)),"produtos");
+  preencherTabela($("#tabela-produtos"),produtos.filter(p => `${p.nome} ${p.categoria} ${p.ncm||""}`.toLocaleLowerCase("pt-BR").includes(busca) && (!$("#filtro-categoria").value || p.categoria === $("#filtro-categoria").value)),"produtos");
   const seletor = $("#mov-produto"); const selecionado = seletor.value; seletor.replaceChildren();
   const placeholder = document.createElement("option"); placeholder.value = ""; placeholder.textContent = "Selecione um produto"; seletor.append(placeholder);
   produtos.forEach(p => { const opt = document.createElement("option"); opt.value = p.id; opt.textContent = `${p.nome} (atual: ${numero(p.quantidade)})`; seletor.append(opt); });
@@ -179,7 +180,7 @@ function csvCampo(v) {
   return '"'+t.replace(/"/g,'""')+'"';
 }
 $("#exportar-csv").addEventListener("click",()=>{
-  const linhas=[["Produto","Categoria","Quantidade","Mínimo","Preço de compra (R$)","Valor total (R$)","Status"], ...produtos.map(p=>[p.nome,p.categoria,numero(p.quantidade),numero(p.minimo),Number(p.preco).toFixed(2).replace(".",","),(Number(p.quantidade)*Number(p.preco)).toFixed(2).replace(".",","),estado(p)])];
+  const linhas=[["Produto","Categoria","Quantidade","Mínimo","Preço de compra (R$)","Valor total (R$)","NCM","Status"], ...produtos.map(p=>[p.nome,p.categoria,numero(p.quantidade),numero(p.minimo),Number(p.preco).toFixed(2).replace(".",","),(Number(p.quantidade)*Number(p.preco)).toFixed(2).replace(".",","),p.ncm||"",estado(p)])];
   baixar("\uFEFF"+linhas.map(l=>l.map(csvCampo).join(";")).join("\r\n"),"estoque-grao-dourado.csv","text/csv;charset=utf-8");
 });
 $("#backup").addEventListener("click",()=>baixar(JSON.stringify({versao:1,...dadosAtuais()},null,2),"backup-grao-dourado.json","application/json"));
@@ -265,3 +266,11 @@ async function recuperar(email){if(!auth||!email)return;try{await auth.sendPassw
 $('#recuperar').addEventListener('click',()=>{if($('#email').reportValidity())recuperar($('#email').value.trim());});$('#trocar-senha').addEventListener('click',()=>recuperar(usuario?.email));
 for(const [id,classe] of [['modo-escuro','dark-mode'],['modo-simples','simple-mode']]){const b=$('#'+id);let ativo=false;try{ativo=localStorage.getItem('gd_'+classe)==='true';}catch{}const aplicar=()=>{document.documentElement.classList.toggle(classe,ativo);b.setAttribute('aria-pressed',String(ativo));};aplicar();b.addEventListener('click',()=>{ativo=!ativo;aplicar();try{localStorage.setItem('gd_'+classe,String(ativo));}catch{}});$('#reset-acessibilidade').addEventListener('click',()=>{ativo=false;aplicar();try{localStorage.removeItem('gd_'+classe);}catch{}});}
 if(auth)auth.onAuthStateChanged(iniciarConta);else $('#auth-msg').textContent='Não foi possível carregar o Firebase. Confira a conexão.';
+
+const ajudaNcm=$("#ncm-ajuda"), explicacaoNcm=$("#ncm-explicacao");
+function mostrarNcm(aberto){explicacaoNcm.hidden=!aberto;ajudaNcm.setAttribute("aria-expanded",String(aberto));}
+ajudaNcm.addEventListener("click",()=>mostrarNcm(true));
+ajudaNcm.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")mostrarNcm(true);});
+ajudaNcm.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse" && document.activeElement!==ajudaNcm)mostrarNcm(false);});
+ajudaNcm.addEventListener("focus",()=>mostrarNcm(true));
+ajudaNcm.addEventListener("blur",()=>mostrarNcm(false));

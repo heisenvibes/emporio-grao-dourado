@@ -8,3 +8,12 @@
 
 [hidden]{display:none!important}.auth-card{max-width:460px;margin:8vh auto;padding:28px;background:white;border:1px solid #cbd8cc;border-radius:14px}.auth-card form{display:grid;gap:12px;margin:24px 0}.auth-card p{margin-top:12px}.auth-card label{font-weight:bold}
 .topbar{flex-wrap:wrap}.content-card h2{margin-bottom:1rem}.content-card form{margin:1rem 0}.content-card p{margin:.65rem 0;line-height:1.6}.content-card button{margin:.25rem}.simple-mode body{letter-spacing:.035em;line-height:1.7}.simple-mode .welcome-decoration{display:none}.dark-mode:not(.high-contrast) body,.dark-mode:not(.high-contrast) .content-card,.dark-mode:not(.high-contrast) .stat-card,.dark-mode:not(.high-contrast) .modal-content,.dark-mode:not(.high-contrast) .auth-card{background:#17251e;color:#edf5ed}.dark-mode:not(.high-contrast) h1,.dark-mode:not(.high-contrast) h2,.dark-mode:not(.high-contrast) label,.dark-mode:not(.high-contrast) p,.dark-mode:not(.high-contrast) small,.dark-mode:not(.high-contrast) .stat-card span{color:#e4f2e6}.dark-mode:not(.high-contrast) th{background:#284335;color:#fff}button{min-height:40px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Contraste e ajuda NCM */
+.dark-mode:not(.high-contrast) .modal-content,.dark-mode:not(.high-contrast) .content-card,.dark-mode:not(.high-contrast) .stat-card,.dark-mode:not(.high-contrast) td,.dark-mode:not(.high-contrast) .empty,.dark-mode:not(.high-contrast) #fechar-modal{color:#fff}
+.dark-mode:not(.high-contrast) input,.dark-mode:not(.high-contrast) select,.dark-mode:not(.high-contrast) .small-button{background:#24382e;color:#fff;border-color:#80998a}
+.dark-mode:not(.high-contrast) input::placeholder{color:#c5d5ca}
+.dark-mode:not(.high-contrast) .small-button:hover{background:#385747}
+#form-produto .ncm-label{display:flex;align-items:center;gap:8px}
+#form-produto #ncm-ajuda{width:auto;margin:0;padding:5px 10px;font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px}
+#ncm-explicacao{padding:10px;border:1px solid currentColor;border-radius:6px;font-size:.875rem;line-height:1.5}
