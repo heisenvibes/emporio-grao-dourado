@@ -49,7 +49,7 @@ function abrirProduto(id = null) {
     $("#produto-id").value = p.id; $("#nome").value = p.nome; $("#categoria").value = p.categoria;
     $("#quantidade").value = p.quantidade; $("#minimo").value = p.minimo; $("#preco").value = p.preco;
   }
-  const sel=$("#fornecedor");sel.replaceChildren(new Option("Sem fornecedor",""));fornecedores.forEach(f=>sel.add(new Option(f.nome,f.id)));const atual=produtos.find(p=>String(p.id)===String(id));$("#codigo").value=atual?.codigo||"";$("#ncm").value=atual?.ncm||"";mostrarNcm(false);$("#validade").value=atual?.validade||"";sel.value=atual?.fornecedor||"";
+  const sel=$("#fornecedor");sel.replaceChildren(new Option("Sem fornecedor",""));fornecedores.forEach(f=>sel.add(new Option(f.nome,f.id)));const atual=produtos.find(p=>String(p.id)===String(id));$("#codigo").value=atual?.codigo||"";$("#ncm").value=atual?.ncm||"";$("#ncm-ajuda").open=false;$("#validade").value=atual?.validade||"";sel.value=atual?.fornecedor||"";
   $("#preco-venda").value=atual?.precoVenda??""; $("#modal-produto").hidden = false; $("#nome").focus();
 }
 function fecharProduto() { $("#modal-produto").hidden = true; }
@@ -267,10 +267,3 @@ $('#recuperar').addEventListener('click',()=>{if($('#email').reportValidity())re
 for(const [id,classe] of [['modo-escuro','dark-mode'],['modo-simples','simple-mode']]){const b=$('#'+id);let ativo=false;try{ativo=localStorage.getItem('gd_'+classe)==='true';}catch{}const aplicar=()=>{document.documentElement.classList.toggle(classe,ativo);b.setAttribute('aria-pressed',String(ativo));};aplicar();b.addEventListener('click',()=>{ativo=!ativo;aplicar();try{localStorage.setItem('gd_'+classe,String(ativo));}catch{}});$('#reset-acessibilidade').addEventListener('click',()=>{ativo=false;aplicar();try{localStorage.removeItem('gd_'+classe);}catch{}});}
 if(auth)auth.onAuthStateChanged(iniciarConta);else $('#auth-msg').textContent='Não foi possível carregar o Firebase. Confira a conexão.';
 
-const ajudaNcm=$("#ncm-ajuda"), explicacaoNcm=$("#ncm-explicacao");
-function mostrarNcm(aberto){explicacaoNcm.hidden=!aberto;ajudaNcm.setAttribute("aria-expanded",String(aberto));}
-ajudaNcm.addEventListener("click",()=>mostrarNcm(true));
-ajudaNcm.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")mostrarNcm(true);});
-ajudaNcm.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse" && document.activeElement!==ajudaNcm)mostrarNcm(false);});
-ajudaNcm.addEventListener("focus",()=>mostrarNcm(true));
-ajudaNcm.addEventListener("blur",()=>mostrarNcm(false));

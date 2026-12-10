@@ -17,3 +17,12 @@
 #form-produto .ncm-label{display:flex;align-items:center;gap:8px}
 #form-produto #ncm-ajuda{width:auto;margin:0;padding:5px 10px;font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px}
 #ncm-explicacao{padding:10px;border:1px solid currentColor;border-radius:6px;font-size:.875rem;line-height:1.5}
+
+/* Ajuda NCM: clique/toque nativo e prévia por cursor */
+#form-produto .ncm-help{display:block;color:inherit}
+#form-produto #ncm-ajuda{display:block;padding:0;border:0;text-decoration:none}
+#ncm-ajuda summary{cursor:pointer;padding:10px;border:1px solid currentColor;border-radius:6px;min-height:44px;box-sizing:border-box;font-weight:bold}
+#ncm-ajuda summary:focus-visible{outline:3px solid #568c62;outline-offset:2px}
+#ncm-explicacao{display:none;margin-top:8px}
+#ncm-ajuda[open]+#ncm-explicacao{display:block}
+@media (hover:hover) and (pointer:fine){.ncm-help:hover #ncm-explicacao{display:block}}
