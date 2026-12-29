@@ -3,7 +3,8 @@
 Aplicação: Grão Dourado. Esta atualização implementa controles técnicos e um aviso inicial, mas não representa certificação jurídica de conformidade.
 
 ## Antes de usar dados reais ou comercializar
-- [ ] Definir e divulgar a identidade do controlador e um canal privado para direitos dos titulares. Definir se é necessário nomear encarregado; mesmo quando dispensado, manter canal de atendimento.
+- [x] Divulgar o contato de privacidade autorizado: `arthurdasilvaferreirapaes@gmail.com`.
+- [ ] Confirmar e divulgar a identidade formal do controlador. Definir se é necessário nomear encarregado; mesmo quando dispensado, manter canal de atendimento.
 - [ ] Documentar finalidades e bases legais reais de cada tratamento, inclusive para clientes e fornecedores, e orientar usuários a não registrar dados desnecessários.
 - [ ] Conferir no Firebase a região do Cloud Firestore, os termos de tratamento de dados e as garantias cabíveis de transferência internacional (Authentication é processado nos EUA). Verificar também os termos de GitHub Pages para uso comercial.
 - [ ] Publicar as regras do arquivo `firestore.rules` no console Firebase > Firestore Database > Rules. O GitHub Pages não publica regras do Firebase. Fazer primeiro testes com contas fictícias e preservar regras anteriores para reversão.
