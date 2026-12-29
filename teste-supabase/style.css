@@ -90,3 +90,25 @@
 .high-contrast .auth-card{background:#000!important;border-color:#fff;color:#fff!important}
 @media(max-width:650px){.privacy-grid{grid-template-columns:1fr}.privacy-document{margin:1rem 12px}}
 
+
+/* Aviso de privacidade e escolhas: diálogo nativo, teclado e temas. */
+.privacy-text-button{background:none;border:0;padding:4px 0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-weight:700}
+.privacy-dialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px #0005;line-height:1.5}
+.privacy-dialog::backdrop{background:#071b13b8}
+.privacy-dialog h2{font-size:1.45rem;margin-bottom:6px;color:inherit}
+.privacy-dialog h3{font-size:1rem;color:inherit;margin-bottom:4px}
+.privacy-dialog p{color:inherit;font-size:.92rem}
+.privacy-categories{display:grid;gap:12px;margin:18px 0}
+.privacy-categories section{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--canvas)}
+.privacy-tag{display:inline-block;font-size:.78rem;font-weight:700;margin-top:7px;color:inherit}
+.privacy-choice{display:flex;align-items:flex-start;gap:12px;font-size:.94rem;font-weight:600;cursor:pointer;margin-top:12px;color:inherit}
+.privacy-choice input[type=checkbox]{flex:0 0 auto;appearance:auto;accent-color:#315d40;width:21px;height:21px;margin-top:2px;padding:0}
+#priv-termos-campo{border-top:1px solid var(--line);padding-top:6px;margin-top:15px}
+.privacy-help{margin:8px 0 0 33px;font-size:.82rem!important}
+.privacy-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.privacy-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+.privacy-dialog button{min-height:44px}
+.high-contrast .privacy-dialog,.high-contrast .privacy-categories section{background:#000;color:#fff;border-color:#fff}
+.high-contrast .privacy-dialog a{color:#ffeb3b!important}
+.high-contrast .privacy-choice input{accent-color:#ffeb3b}
+@media(max-width:480px){.privacy-actions{flex-direction:column-reverse}.privacy-actions button{width:100%}.privacy-categories section{padding:12px}}
