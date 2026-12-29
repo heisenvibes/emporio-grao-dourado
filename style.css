@@ -71,3 +71,21 @@
 .dark-mode:not(.high-contrast) #ncm-explicacao {
     color: #ffffff !important;
 }
+
+/* Central de privacidade: compatível com os temas e a escala do texto. */
+.privacy-note{font-size:.875rem;line-height:1.55}
+.privacy-note a,.privacy-link,.sidebar-privacy{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.sidebar-privacy{display:inline-flex;min-height:40px;align-items:center}
+.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1rem}
+.privacy-grid>div{padding:1rem;border:1px solid var(--line);border-radius:12px}
+.privacy-grid h3{font-size:1rem}
+.privacy-document{max-width:860px;margin:2rem auto;padding:clamp(1rem,4vw,2.5rem)}
+.privacy-document h1{font-size:1.8rem;line-height:1.2;margin:1rem 0}
+.privacy-document h2{font-size:1.2rem;margin-top:1.75rem}
+.privacy-document p,.privacy-document li{line-height:1.65;margin:.65rem 0}
+.privacy-document ul{padding-left:1.5rem}
+.privacy-document a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.high-contrast .privacy-grid>div{border-color:#fff}
+.high-contrast :is(.privacy-note,.privacy-document,.privacy-center,.sidebar) a{color:#ffeb3b!important}
+.high-contrast .auth-card{background:#000!important;border-color:#fff;color:#fff!important}
+@media(max-width:650px){.privacy-grid{grid-template-columns:1fr}.privacy-document{margin:1rem 12px}}
