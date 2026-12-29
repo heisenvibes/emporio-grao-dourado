@@ -5,6 +5,24 @@ const sb = window.supabase && url && publishableKey ? window.supabase.createClie
 }) : null;
 const auth = sb?.auth;
 const tabelaEstoque=()=>sb.from('gd_estoques');
+const tabelaAceites=()=>sb.from('gd_aceites_privacidade');
+const VERSAO_PRIVACIDADE='2026-12-29-v2';
+const CHAVE_PREFERENCIAS='gd_sb_escolha_privacidade';
+const chavesVisual=['gd_sb_acessibilidade','gd_sb_dark-mode','gd_sb_simple-mode'];
+let lembrarPreferencias=false, escolhaRegistrada=false, cadastroAceitoEmail=null;
+try{const escolha=localStorage.getItem(CHAVE_PREFERENCIAS);escolhaRegistrada=['sim','nao'].includes(escolha);lembrarPreferencias=escolha==='sim';}catch{}
+function guardarVisual(chave,valor){if(lembrarPreferencias)try{localStorage.setItem(chave,valor);}catch{}}
+function removerVisual(){for(const chave of chavesVisual)try{localStorage.removeItem(chave);}catch{}}
+if(!lembrarPreferencias)removerVisual();
+async function consultarAceite(uid){
+ const {data,error}=await tabelaAceites().select('versao,aceito_em').eq('user_id',uid).eq('versao',VERSAO_PRIVACIDADE).maybeSingle();
+ if(error)throw error;return data;
+}
+async function registrarAceite(uid){
+ const {error}=await tabelaAceites().insert({user_id:uid,versao:VERSAO_PRIVACIDADE});
+ if(error&&error.code!=='23505')throw error;
+ const recibo=await consultarAceite(uid);if(!recibo)throw Error('Aceite não localizado');return recibo;
+}
 const dadosVazios=()=>({financeiro:[],clientes:[],lixeira:[],fornecedores:[],precosHistorico:[],produtos:[],movimentos:[],reposicoes:[]});
 const urlRetorno=(recuperacao=false)=>location.origin+location.pathname+(recuperacao?'?recuperacao=1':'');
 let uidEsperado=null, geracao=0, recuperando=new URLSearchParams(location.search).has('recuperacao');
@@ -222,14 +240,14 @@ $("#filtro-categoria").addEventListener("change",atualizarTela);
 
 // Preferências de acessibilidade independentes dos dados de estoque.
 let preferencias = {fonte:100, contraste:false};
-try { const p=JSON.parse(localStorage.getItem('gd_acessibilidade')||'null'); if(p){preferencias.fonte=Math.min(175,Math.max(100,Number(p.fonte)||100));preferencias.contraste=p.contraste===true;} } catch {}
+try { const p=JSON.parse(lembrarPreferencias?localStorage.getItem('gd_sb_acessibilidade')||'null':'null'); if(p){preferencias.fonte=Math.min(175,Math.max(100,Number(p.fonte)||100));preferencias.contraste=p.contraste===true;} } catch {}
 function aplicarAcessibilidade(){
  document.documentElement.style.fontSize=preferencias.fonte+'%';
  document.documentElement.classList.toggle('high-contrast',preferencias.contraste);
  $('#contraste').setAttribute('aria-pressed',String(preferencias.contraste));
  $('#fonte-menor').disabled=preferencias.fonte<=100; $('#fonte-maior').disabled=preferencias.fonte>=175;
  $('#estado-acessibilidade').textContent=`Texto: ${preferencias.fonte}%. Alto contraste ${preferencias.contraste?'ativado':'desativado'}.`;
- try{localStorage.setItem('gd_acessibilidade',JSON.stringify(preferencias));}catch{}
+ guardarVisual('gd_sb_acessibilidade',JSON.stringify(preferencias));
 }
 $('#acessibilidade').addEventListener('click',()=>{const p=$('#painel-acessibilidade');p.hidden=!p.hidden;$('#acessibilidade').setAttribute('aria-expanded',String(!p.hidden));});
 $('#fonte-maior').addEventListener('click',()=>{preferencias.fonte=Math.min(175,preferencias.fonte+25);aplicarAcessibilidade();});
@@ -274,16 +292,78 @@ function erroAuth(e){return ({
   signup_disabled:'A criação de contas está desativada no Supabase.',
   user_already_exists:'Este e-mail já possui uma conta.'
  })[e?.code]||'Não foi possível autenticar. Confira os dados e a conexão.';}
+let pendenciaPrivacidade=null;
+const dialogPrivacidade=$('#privacidade-dialog');
+function atualizarEscolhas(){
+ $('#pref-situacao').textContent=lembrarPreferencias?'Preferências persistentes: permitidas neste navegador.':'Preferências persistentes: não permitidas neste navegador.';
+}
+function salvarEscolha(permitir){
+ lembrarPreferencias=permitir;escolhaRegistrada=true;
+ try{localStorage.setItem(CHAVE_PREFERENCIAS,permitir?'sim':'nao');}catch{}
+ if(permitir){
+   guardarVisual('gd_sb_acessibilidade',JSON.stringify(preferencias));
+   for(const classe of ['dark-mode','simple-mode'])guardarVisual('gd_sb_'+classe,String(document.documentElement.classList.contains(classe)));
+ }else removerVisual();
+ atualizarEscolhas();
+}
+function encerrarPrivacidade(resultado){
+ const resolver=pendenciaPrivacidade;pendenciaPrivacidade=null;
+ if(dialogPrivacidade.open)dialogPrivacidade.close();
+ if(resolver)resolver(resultado);
+}
+function abrirPrivacidade(modo){
+ if(pendenciaPrivacidade)encerrarPrivacidade(false);
+ const termos=modo==='termos';
+ $('#priv-termos-campo').hidden=!termos;$('#priv-termos').required=termos;$('#priv-termos').checked=false;
+ $('#priv-lembrar').checked=lembrarPreferencias;
+ $('#priv-dialog-titulo').textContent=termos?'Termos de uso e privacidade':'Suas escolhas de privacidade';
+ $('#priv-confirmar').textContent=termos?'Aceitar e continuar':'Salvar escolhas';
+ $('#priv-cancelar').textContent=termos?'Não aceitar / voltar':'Apenas necessários';
+ return new Promise(resolve=>{pendenciaPrivacidade=resolve;dialogPrivacidade.showModal();$('#priv-dialog-titulo').setAttribute('tabindex','-1');$('#priv-dialog-titulo').focus();});
+}
+$('#privacidade-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ if($('#priv-termos').required&&!$('#priv-termos').checked)return;
+ salvarEscolha($('#priv-lembrar').checked);encerrarPrivacidade(true);
+});
+$('#priv-cancelar').addEventListener('click',()=>{if(!$('#priv-termos').required)salvarEscolha(false);encerrarPrivacidade(false);});
+dialogPrivacidade.addEventListener('cancel',e=>{e.preventDefault();encerrarPrivacidade(false);});
+dialogPrivacidade.addEventListener('close',()=>{if(pendenciaPrivacidade&&!dialogPrivacidade.open)encerrarPrivacidade(false);});
+for(const id of ['priv-publica','priv-escolhas'])$('#'+id).addEventListener('click',()=>abrirPrivacidade('escolhas'));
+atualizarEscolhas();
 function limparSessao(){
- $('.layout').hidden=true;$('#auth').hidden=false;usuario=null;salvo=null;revisao=null;
+ if(pendenciaPrivacidade)encerrarPrivacidade(false);
+ $('.layout').hidden=true;$('#auth').hidden=false;usuario=null;salvo=null;revisao=null;$('#priv-aceite-status').textContent='';
  pararLeitura();fecharProduto();cancelarCliente();cancelarFornecedor();
  carregarEstado(dadosVazios());atualizarTela();
 }
 async function iniciarConta(user,versao){
  limparSessao();
- if(!user){$('#auth-msg').textContent='Entre ou crie uma conta.';return;}
- $('#auth-msg').textContent='Carregando estoque...';
+ if(!user){
+   cadastroAceitoEmail=null;$('#auth-form').hidden=false;
+   $('#auth-msg').textContent='Entre ou crie uma conta.';
+   if(!escolhaRegistrada)abrirPrivacidade('escolhas');return;
+ }
+ $('#auth-form').hidden=true;
+ $('#auth-msg').textContent='Verificando termos e privacidade...';
  try{
+   let recibo=await consultarAceite(user.id);
+   if(geracao!==versao||uidEsperado!==user.id||recuperando)return;
+   if(!recibo){
+     const jaAceitou=cadastroAceitoEmail===user.email?.toLowerCase();
+     cadastroAceitoEmail=null;
+     const concordou=jaAceitou||await abrirPrivacidade('termos');
+     if(geracao!==versao||uidEsperado!==user.id||recuperando)return;
+     if(!concordou){
+       $('#auth-msg').textContent='Acesso cancelado. Você pode consultar os termos a qualquer momento.';
+       const {error}=await auth.signOut({scope:'local'});if(error)throw error;return;
+     }
+     recibo=await registrarAceite(user.id);
+   }
+   if(geracao!==versao||uidEsperado!==user.id||recuperando)return;
+   cadastroAceitoEmail=null;
+   $('#priv-aceite-status').textContent='Termos aceitos: '+recibo.versao+' — '+new Date(recibo.aceito_em).toLocaleString('pt-BR')+'.';
+   $('#auth-msg').textContent='Carregando estoque...';
    let data=await consultarEstoque(user.id);
    if(geracao!==versao||uidEsperado!==user.id)return;
    if(!data){
@@ -295,19 +375,21 @@ async function iniciarConta(user,versao){
    if(geracao!==versao||uidEsperado!==user.id||recuperando)return;
    carregarEstado(data.dados);salvo=structuredClone(data.dados);revisao=data.revisao;usuario={uid:user.id,email:user.email};atualizarTela();
    $('#auth').hidden=true;$('.layout').hidden=false;$('#page-title').focus();
- }catch{if(geracao===versao)$('#auth-msg').textContent='Não foi possível abrir o estoque no Supabase. Confira a conexão e atualize a página.';}
+ }catch{if(geracao===versao){$('#auth-form').hidden=false;$('#auth-msg').textContent='Não foi possível verificar os termos ou abrir o estoque. Confira a conexão e atualize a página.';}}
 }
 async function autenticar(cadastro){
  const form=$('#auth-form');if(!form.reportValidity()||!auth)return;
+ if(cadastro&&!await abrirPrivacidade('termos'))return;
  const botoes=[...form.querySelectorAll('button')];botoes.forEach(b=>b.disabled=true);$('#auth-msg').textContent='Aguarde...';
  try{
    const email=$('#email').value.trim(),password=$('#senha').value;
    recuperando=false;
+   cadastroAceitoEmail=cadastro?email.toLowerCase():null;
    const {data,error}=cadastro?await auth.signUp({email,password,options:{emailRedirectTo:urlRetorno()}}):await auth.signInWithPassword({email,password});
    if(error)throw error;
    $('#senha').value='';
-   if(cadastro&&!data.session)$('#auth-msg').textContent='Confira seu e-mail para confirmar a conta e depois entre.';
- }catch(e){$('#auth-msg').textContent=erroAuth(e);}finally{botoes.forEach(b=>b.disabled=false);}
+   if(cadastro&&!data.session){cadastroAceitoEmail=null;$('#auth-msg').textContent='Confira seu e-mail para confirmar a conta e depois entre. Você poderá confirmar os termos na primeira entrada.';}
+ }catch(e){cadastroAceitoEmail=null;$('#auth-msg').textContent=erroAuth(e);}finally{botoes.forEach(b=>b.disabled=false);}
 }
 $('#auth-form').addEventListener('submit',e=>{e.preventDefault();autenticar(false);});
 $('#criar-conta').addEventListener('click',()=>autenticar(true));
@@ -365,13 +447,13 @@ async function recuperar(email){
  catch(e){$('#auth-msg').textContent=erroAuth(e);mensagem('Não foi possível enviar o link.');}
 }
 $('#recuperar').addEventListener('click',()=>{if($('#email').reportValidity())recuperar($('#email').value.trim());});$('#trocar-senha').addEventListener('click',()=>recuperar(usuario?.email));
-for(const [id,classe] of [['modo-escuro','dark-mode'],['modo-simples','simple-mode']]){const b=$('#'+id);let ativo=false;try{ativo=localStorage.getItem('gd_'+classe)==='true';}catch{}const aplicar=()=>{document.documentElement.classList.toggle(classe,ativo);b.setAttribute('aria-pressed',String(ativo));};aplicar();b.addEventListener('click',()=>{ativo=!ativo;aplicar();try{localStorage.setItem('gd_'+classe,String(ativo));}catch{}});$('#reset-acessibilidade').addEventListener('click',()=>{ativo=false;aplicar();try{localStorage.removeItem('gd_'+classe);}catch{}});}
+for(const [id,classe] of [['modo-escuro','dark-mode'],['modo-simples','simple-mode']]){const b=$('#'+id);let ativo=false;try{ativo=lembrarPreferencias&&localStorage.getItem('gd_sb_'+classe)==='true';}catch{}const aplicar=()=>{document.documentElement.classList.toggle(classe,ativo);b.setAttribute('aria-pressed',String(ativo));};aplicar();b.addEventListener('click',()=>{ativo=!ativo;aplicar();guardarVisual('gd_sb_'+classe,String(ativo));});$('#reset-acessibilidade').addEventListener('click',()=>{ativo=false;aplicar();try{localStorage.removeItem('gd_sb_'+classe);}catch{}});}
 // Privacy controls. Export data from the current account, not browser cache.
 $('#priv-clientes').addEventListener('click',()=>{navegar('comercial');$('#c-nome').focus();});
 $('#priv-fornecedores').addEventListener('click',()=>{navegar('fornecedores');$('#fn').focus();});
 $('#limpar-preferencias').addEventListener('click',()=>{
  $('#reset-acessibilidade').click();
- for(const k of ['gd_acessibilidade','gd_dark-mode','gd_simple-mode'])try{localStorage.removeItem(k);}catch{}
+ removerVisual();
  $('#privacidade-status').textContent='Preferências restauradas neste navegador.';
 });
 $('#exportar-privacidade').addEventListener('click',async()=>{
@@ -381,10 +463,12 @@ $('#exportar-privacidade').addEventListener('click',async()=>{
  b.disabled=true;status.textContent='Consultando seus dados na nuvem...';
  try{
   const estoque=await consultarEstoque(uid);
+  const {data:aceites,error:erroAceites}=await tabelaAceites().select('versao,aceito_em').eq('user_id',uid);
+  if(erroAceites)throw erroAceites;
   const {data,error}=await auth.getUser();const user=data?.user;
   if(error||!user||user.id!==uid||usuario?.uid!==uid||uidEsperado!==uid)throw Error('Sessão alterada');
   if(!estoque)throw Error('Dados indisponíveis');
-  baixar(JSON.stringify({versao:1,exportadoEm:new Date().toISOString(),conta:{uid:user.id,email:user.email,nome:user.user_metadata?.full_name||null,emailVerificado:!!user.email_confirmed_at,criadaEm:user.created_at,ultimoLogin:user.last_sign_in_at,provedores:user.app_metadata?.providers||[]},estoque:estoque.dados},null,2),'meus-dados-grao-dourado.json','application/json');
+  baixar(JSON.stringify({versao:1,exportadoEm:new Date().toISOString(),conta:{uid:user.id,email:user.email,nome:user.user_metadata?.full_name||null,emailVerificado:!!user.email_confirmed_at,criadaEm:user.created_at,ultimoLogin:user.last_sign_in_at,provedores:user.app_metadata?.providers||[]},estoque:estoque.dados,aceitesPrivacidade:aceites||[]},null,2),'meus-dados-grao-dourado.json','application/json');
   status.textContent='Cópia preparada. Proteja o arquivo baixado.';
  }catch{status.textContent='Não foi possível obter os dados. Confira sua conexão e tente novamente.';}
  finally{b.disabled=false;}
@@ -401,7 +485,7 @@ if(auth)auth.onAuthStateChange((evento,session)=>{
  if(!user){recuperando=false;$('#auth-form').hidden=false;$('#form-recuperacao').hidden=true;}
  const uid=user?.id||null;
  if(uid===uidEsperado&&usuario?.uid===uid&&uid!==null)return;
- if(uid===uidEsperado&&uid!==null&&evento==='TOKEN_REFRESHED')return;
+ if(uid===uidEsperado&&uid!==null&&(evento==='TOKEN_REFRESHED'||pendenciaPrivacidade))return;
  uidEsperado=uid;const versao=++geracao;
  setTimeout(()=>{if(versao===geracao)iniciarConta(user,versao);},0);
 });else $('#auth-msg').textContent='Não foi possível carregar o Supabase. Confira a conexão.';
