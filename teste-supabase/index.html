@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <title>Grão Dourado | Controle de Estoque</title>
-<link rel="stylesheet" href="style.css?v=lgpd1">
+<link rel="stylesheet" href="style.css?v=lgpd2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" defer></script>
 <script src="config.js?v=1" defer></script>
-<script src="script.js?v=supabase1" defer></script>
+<script src="script.js?v=lgpd2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
-<section id="auth" class="auth-card" aria-labelledby="auth-title"><h1 id="auth-title">Grão Dourado</h1><p>Versão de teste PostgreSQL. Entre com sua conta Supabase ou crie uma nova; a versão anterior permanece disponível.</p><p>Para transferir os dados, baixe um backup JSON no <a href="../index.html">sistema anterior (Firebase)</a> e restaure-o após entrar nesta versão.</p><p class="privacy-note">Seu e-mail é utilizado para autenticação e recuperação da conta. Antes de criar uma conta, consulte o <a href="privacidade.html" target="_blank" rel="noopener">Aviso de Privacidade (LGPD)</a>.</p><form id="auth-form"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><label for="senha">Senha (mínimo de 8 caracteres)</label><input id="senha" type="password" minlength="8" autocomplete="current-password" required><button class="primary-button" type="submit">Entrar</button><button class="small-button" type="button" id="criar-conta">Criar conta</button><button type="button" id="recuperar" class="small-button">Esqueci minha senha</button></form><form id="form-recuperacao" hidden><label for="nova-senha">Nova senha (mínimo de 8 caracteres)</label><input id="nova-senha" type="password" minlength="8" autocomplete="new-password" required><button class="primary-button" type="submit">Salvar nova senha</button></form><p id="auth-msg" role="status" aria-live="polite">Conectando...</p></section><div class="layout" hidden>
+<section id="auth" class="auth-card" aria-labelledby="auth-title"><h1 id="auth-title">Grão Dourado</h1><p>Versão de teste PostgreSQL. Entre com sua conta Supabase ou crie uma nova; a versão anterior permanece disponível.</p><p>Para transferir os dados, baixe um backup JSON no <a href="../index.html">sistema anterior (Firebase)</a> e restaure-o após entrar nesta versão.</p><p class="privacy-note">Seu e-mail é utilizado para autenticação e recuperação da conta. Consulte o <a href="privacidade.html" target="_blank" rel="noopener">Aviso de Privacidade e os Termos de Uso</a>. <button type="button" class="privacy-text-button" id="priv-publica">Gerenciar escolhas de privacidade</button>.</p><form id="auth-form"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><label for="senha">Senha (mínimo de 8 caracteres)</label><input id="senha" type="password" minlength="8" autocomplete="current-password" required><button class="primary-button" type="submit">Entrar</button><button class="small-button" type="button" id="criar-conta">Criar conta</button><button type="button" id="recuperar" class="small-button">Esqueci minha senha</button></form><form id="form-recuperacao" hidden><label for="nova-senha">Nova senha (mínimo de 8 caracteres)</label><input id="nova-senha" type="password" minlength="8" autocomplete="new-password" required><button class="primary-button" type="submit">Salvar nova senha</button></form><p id="auth-msg" role="status" aria-live="polite">Conectando...</p></section><div class="layout" hidden>
 <aside class="sidebar">
 <div class="brand"><div class="brand-mark" aria-hidden="true">GD</div><div><h2>Grão Dourado</h2><small>Controle de Estoque</small></div></div>
 <nav aria-label="Navegação principal">
@@ -61,8 +61,8 @@
 <div class="privacy-grid">
 <div><h3>Acesso e portabilidade</h3><p>Baixe uma cópia dos dados da conta e do estoque na nuvem, sem senha ou token de acesso.</p><button type="button" class="primary-button" id="exportar-privacidade">Baixar meus dados (JSON)</button></div>
 <div><h3>Correção e exclusão</h3><p>Edite ou remova os cadastros de clientes e fornecedores. Para alterar seus dados de login ou solicitar exclusão da conta e outros direitos, consulte o aviso de privacidade.</p><div class="data-actions"><button type="button" class="small-button" id="priv-clientes">Gerenciar clientes</button><button type="button" class="small-button" id="priv-fornecedores">Gerenciar fornecedores</button></div></div>
-<div><h3>Dados neste dispositivo</h3><p>O navegador guarda suas escolhas de acessibilidade. Você pode restaurá-las ao padrão. Em um dispositivo compartilhado, saia da conta ao terminar.</p><button type="button" class="small-button" id="limpar-preferencias">Restaurar preferências</button></div>
-<div><h3>Seus direitos</h3><p>Veja o tratamento de dados, serviços utilizados, retenção, direitos e canal de contato.</p><a class="privacy-link" href="privacidade.html" target="_blank" rel="noopener">Consultar aviso e contato</a></div>
+<div><h3>Dados neste dispositivo</h3><p>Você escolhe se deseja guardar as configurações de acessibilidade neste navegador. As funções continuam disponíveis sem essa autorização.</p><p id="pref-situacao"></p><div class="data-actions"><button type="button" class="primary-button" id="priv-escolhas">Alterar escolhas de privacidade</button><button type="button" class="small-button" id="limpar-preferencias">Restaurar preferências</button></div></div>
+<div><h3>Seus direitos</h3><p>Veja o tratamento de dados, serviços utilizados, retenção, direitos e canal de contato.</p><p id="priv-aceite-status"></p><a class="privacy-link" href="privacidade.html" target="_blank" rel="noopener">Consultar aviso, termos e contato</a><p><a class="privacy-link" href="mailto:arthurdasilvaferreirapaes@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20privacidade%20-%20Gr%C3%A3o%20Dourado">Solicitar correção, exclusão da conta ou outros direitos</a></p></div>
 </div><p id="privacidade-status" role="status" aria-live="polite"></p>
 </section><section class="content-card"><h2>Lixeira de produtos</h2><div id="lista-lixeira"></div></section></section></main></div>
 <div id="modal-produto" class="modal" hidden><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"><div class="modal-header"><h2 id="modal-titulo">Novo produto</h2><button type="button" id="fechar-modal" aria-label="Fechar">×</button></div>
@@ -72,6 +72,22 @@
 <label for="minimo">Estoque mínimo</label><input type="number" id="minimo" min="0" step="0.01" required>
 <label for="preco">Preço de compra (R$)</label><input type="number" id="preco" min="0" step="0.01" required>
 <label for="preco-venda">Preço de venda (R$)</label><input id="preco-venda" type="number" min="0" step="0.01"><label for="codigo">Código de barras</label><input id="codigo" inputmode="numeric" maxlength="40"><label for="ncm">Código fiscal</label><div class="ncm-help"><details id="ncm-ajuda"><summary aria-controls="ncm-explicacao">NCM ⓘ — O que é?</summary></details><p id="ncm-explicacao">NCM (Nomenclatura Comum do Mercosul) é um código de 8 dígitos que classifica mercadorias para fins fiscais. É utilizado nas notas fiscais e no cálculo de impostos. Consulte a nota fiscal de compra do produto.</p></div><input id="ncm" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 dígitos" aria-label="NCM" aria-describedby="ncm-explicacao"><label for="validade">Validade do lote</label><input id="validade" type="date"><label for="fornecedor">Fornecedor</label><select id="fornecedor"></select><button type="submit" class="primary-button">Salvar produto</button></form></div></div>
+<dialog id="privacidade-dialog" class="privacy-dialog" aria-labelledby="priv-dialog-titulo" aria-describedby="priv-dialog-intro">
+  <form id="privacidade-form">
+    <header><h2 id="priv-dialog-titulo">Sua privacidade</h2><p id="priv-dialog-intro">Saiba o que é tratado e escolha como este navegador guarda suas preferências.</p></header>
+    <div class="privacy-categories">
+      <section><h3>Dados necessários ao funcionamento</h3><p>E-mail, identificador da conta, autenticação, recuperação de senha, dados que você registra no estoque e registros técnicos de conexão e segurança. A sessão fica no navegador. Os dados de estoque ficam no Supabase (Estados Unidos).</p><span class="privacy-tag">Necessários para usar a conta</span></section>
+      <section><h3>Preferências do navegador</h3><p>Salvar tamanho do texto, contraste, modo escuro e leitura simplificada para as próximas visitas. Não é necessário para usar o sistema.</p><label class="privacy-choice"><input type="checkbox" id="priv-lembrar"> <span>Permitir que minhas preferências sejam lembradas neste navegador (opcional).</span></label></section>
+      <section><h3>Publicidade e análise de visitas</h3><p>Não usamos ferramentas de publicidade ou análise de audiência nesta versão.</p></section>
+    </div>
+    <p class="privacy-links"><a href="privacidade.html" target="_blank" rel="noopener">Ler aviso completo e termos de uso</a> · <a href="privacidade.html#direitos" target="_blank" rel="noopener">Seus direitos e contato</a></p>
+    <div id="priv-termos-campo" hidden>
+      <label class="privacy-choice"><input type="checkbox" id="priv-termos"> <span>Li o Aviso de Privacidade e aceito os Termos de Uso.</span></label>
+      <p class="privacy-help">O aceite registra a ciência do aviso e os termos da conta. Não é uma autorização genérica para utilizar todos os seus dados.</p>
+    </div>
+    <div class="privacy-actions"><button type="button" class="small-button" id="priv-cancelar">Agora não</button><button type="submit" class="primary-button" id="priv-confirmar">Salvar escolhas</button></div>
+  </form>
+</dialog>
 <div id="mensagem" class="toast" role="status" aria-live="polite" hidden></div>
 </body></html>
 
