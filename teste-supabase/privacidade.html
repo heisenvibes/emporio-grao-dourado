@@ -4,41 +4,47 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Aviso de Privacidade | Grão Dourado</title>
-<link rel="stylesheet" href="style.css?v=lgpd1">
+<link rel="stylesheet" href="style.css?v=lgpd2">
 </head>
 <body>
 <main class="content-card privacy-document" id="conteudo">
 <a href="index.html">Voltar ao sistema</a>
 <h1>Aviso de Privacidade</h1>
 <p>Grão Dourado — Controle de Estoque</p>
-<p>Versão: 29/12/2026. Este aviso descreve a versão atual do aplicativo e os cuidados relacionados à Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+<p>Versão: 2026-12-29-v2 (29/12/2026). Este aviso descreve a versão atual do aplicativo e os cuidados relacionados à Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
 <h2>1. Para que usamos as informações</h2>
 <p>O aplicativo auxilia a administração de estoque, reposição, vendas, despesas e cadastros associados. Não é necessário fornecer CPF, RG, dados bancários ou informações sensíveis para utilizar suas funções.</p>
 <ul>
 <li><strong>Conta:</strong> e-mail, identificador de usuário, dados de login e recuperação de acesso. A autenticação é administrada pelo Supabase Auth; o sistema não salva senhas no banco de estoque.</li>
 <li><strong>Informações inseridas:</strong> produtos, movimentações, preços, vendas e despesas, nomes ou apelidos de clientes e nome/contato de fornecedores. Observações livres podem conter dados pessoais se forem inseridos pelo usuário; evite fazê-lo quando não for necessário.</li>
+<li><strong>Aceite de termos:</strong> identificador da conta, versão do documento e data e hora do servidor, para registrar a ciência do aviso e a aceitação dos termos.</li>
 <li><strong>Dados técnicos:</strong> informações de sessão e registros técnicos dos serviços usados para conexão, autenticação e segurança, incluindo endereço IP registrado pela hospedagem.</li>
 </ul>
 <h2>2. Finalidades e bases legais</h2>
 <p>O tratamento necessário à prestação do serviço de conta e estoque pode se fundamentar na execução de contrato ou em procedimentos a pedido do titular. A segurança da aplicação pode requerer tratamento de dados com fundamento em legítimo interesse, sujeito à avaliação de necessidade, proporcionalidade e dos direitos envolvidos. Obrigações legais podem justificar a retenção de registros específicos. Para dados de terceiros cadastrados pelas empresas, cabe ao responsável pelo tratamento definir a finalidade, a base legal adequada e informar os titulares. Este aviso não representa consentimento genérico.</p>
 <h2>3. Serviços externos e armazenamento</h2>
 <p>A interface é hospedada no GitHub Pages. Nesta versão de teste, o Supabase Auth e o PostgreSQL do Supabase são usados para login e armazenamento. A região configurada para o banco é US East (Ohio, Estados Unidos). O responsável deve verificar as garantias aplicáveis à transferência internacional antes do uso comercial. Os registros da versão anterior permanecem no Firebase até que a transferência seja realizada e os procedimentos de retenção e exclusão sejam definidos. A leitura em voz alta, quando acionada, utiliza o recurso do navegador, que pode recorrer ao serviço de voz do dispositivo.</p>
-<p>Não há código de publicidade ou Google Analytics integrado nesta versão. Os arquivos exportados ficam sob responsabilidade de quem os baixa.</p>
+<p>Não há código de publicidade ou Google Analytics integrado nesta versão. O navegador carrega a biblioteca Supabase pelo CDN jsDelivr, que recebe informações técnicas da solicitação de rede. Os arquivos exportados ficam sob responsabilidade de quem os baixa.</p>
 <ul>
 <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Privacidade do Supabase</a></li>
 <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">Coleta de dados no GitHub Pages</a></li>
 </ul>
 <h2>4. Dados no navegador e segurança</h2>
-<p>O navegador armazena preferências de acessibilidade e informações técnicas necessárias à autenticação. Nesta versão, os logins usam o armazenamento de sessão do navegador. Use o botão Sair em dispositivos compartilhados. A central de privacidade permite limpar preferências locais.</p>
+<p>A sessão de autenticação utiliza armazenamento de sessão, necessário ao acesso à conta. O armazenamento persistente das preferências de acessibilidade (tamanho de texto, contraste, tema e modo simples) é opcional e fica desativado por padrão. Você pode permitir, recusar ou alterar essa escolha a qualquer momento na tela de acesso ou em Conta e lixeira. Ao recusar ou revogar a autorização, os valores persistidos desta versão são removidos; você ainda pode personalizar a tela durante a visita. A escolha de privacidade é lembrada no navegador para respeitar a decisão. Use Sair em dispositivos compartilhados.</p>
 <p>Utilizamos autenticação e conexão HTTPS na hospedagem publicada. As regras do banco devem limitar os registros à conta autorizada. Não compartilhe senhas ou arquivos de backup por canais públicos.</p>
 <h2>5. Retenção e exclusão</h2>
-<p>Os cadastros ficam armazenados enquanto são necessários à finalidade do serviço ou até a exclusão aplicável. Produtos removidos podem permanecer na lixeira para restauração e os registros históricos podem ser preservados. Nomes de clientes e cadastros de fornecedores podem ser corrigidos ou removidos na própria aplicação. A remoção de um registro não apaga cópias previamente baixadas, registros técnicos dos provedores ou informações que precisem ser mantidas por obrigação legal. A política de retenção operacional e os prazos específicos devem ser formalizados pelo responsável pelo tratamento.</p>
-<h2>6. Seus direitos</h2>
+<p>Os cadastros ficam armazenados enquanto são necessários à finalidade do serviço ou até a exclusão aplicável. Produtos removidos podem permanecer na lixeira para restauração e os registros históricos podem ser preservados. Nomes de clientes e cadastros de fornecedores podem ser corrigidos ou removidos na própria aplicação. A remoção de um registro não apaga cópias previamente baixadas, registros técnicos dos provedores ou informações que precisem ser mantidas por obrigação legal. O registro do aceite permanece vinculado à conta, sujeito às hipóteses aplicáveis de retenção e exclusão. Ao excluir a conta no Supabase, o registro vinculado é eliminado da tabela juntamente com os dados de estoque. A política de retenção operacional e os prazos específicos devem ser formalizados pelo responsável pelo tratamento.</p>
+<h2 id="direitos">6. Seus direitos</h2>
 <p>Nos termos da LGPD, o titular pode solicitar confirmação do tratamento, acesso, correção, portabilidade, informação sobre compartilhamento, anonimização, bloqueio ou exclusão de dados nas hipóteses aplicáveis, bem como oposição e revogação do consentimento quando pertinente. Na área Conta e lixeira, a central de privacidade permite baixar uma cópia do que está disponível na conta e gerenciar cadastros. O arquivo não é uma exportação integral dos registros internos dos prestadores de serviço.</p>
 <h2>7. Responsável e canal de atendimento</h2>
 <p id="responsavel-privacidade">O aplicativo foi criado para o Empório Grão Dourado. A identificação formal do controlador e, quando aplicável, do encarregado, deve ser confirmada pelo responsável pela operação.</p>
 <p id="contato-privacidade">Para exercer seus direitos, solicitar correção do e-mail, exclusão da conta ou esclarecer dúvidas sobre privacidade, entre em contato pelo e-mail <a href="mailto:arthurdasilvaferreirapaes@gmail.com">arthurdasilvaferreirapaes@gmail.com</a>. Descreva sua solicitação sem enviar senhas, documentos ou outros dados pessoais desnecessários. Se for preciso confirmar sua identidade, a confirmação será solicitada por um canal privado. Não publique dados pessoais em issues do GitHub ou outros canais abertos.</p>
 <p>Se necessário, consulte a <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a> para orientações sobre os direitos e procedimentos de reclamação.</p>
+<h2 id="termos">8. Termos de uso</h2>
+<p>O Grão Dourado é uma aplicação de apoio à gestão de estoque em fase de evolução. A conta é destinada ao uso autorizado. Mantenha suas credenciais protegidas, registre informações corretas, limite o cadastro de pessoas ao necessário e não inclua documentos, senhas ou dados sensíveis em campos livres.</p>
+<p>Os relatórios e sugestões são instrumentos auxiliares: confira a quantidade, os preços, o NCM e os dados antes de tomar decisões comerciais ou fiscais. Este aplicativo não emite notas fiscais nem substitui orientação contábil, fiscal ou jurídica. Utilize as opções de exportação para manter cópias protegidas dos seus registros.</p>
+<p>Você pode deixar de utilizar o serviço e solicitar atendimento de privacidade, inclusive a exclusão da conta, conforme os direitos e procedimentos acima. Mudanças relevantes neste documento deverão ser apresentadas de forma transparente; novas finalidades opcionais dependem de escolha específica quando aplicável. A ciência deste aviso não elimina seus direitos legais.</p>
+<p><strong>Referência:</strong> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Lei Geral de Proteção de Dados Pessoais (LGPD)</a>.</p>
 </main>
 </body>
 </html>
