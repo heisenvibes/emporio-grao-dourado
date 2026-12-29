@@ -27,3 +27,11 @@ Versão isolada, publicada em `/teste-supabase/index.html`. A versão Firebase n
 - Verificação de sintaxe JavaScript e testes simulados de login, exportação, NCM, edição, remoção, conflito de revisão, logout e recuperação.
 - Teste SQL em transação revertida: operações próprias, conflito de revisão, isolamento entre dois usuários fictícios e bloqueio de acesso anônimo.
 - Pendente: teste real no navegador com duas contas, recuperação por e-mail e importação de backup escolhido pelo usuário.
+
+
+## Privacidade — versão 2026-12-29-v2
+- Na primeira visita, o diálogo apresenta os dados tratados e permite rejeitar armazenamento opcional de preferências. A autorização para lembrar preferências é separada do aceite dos termos, desativada por padrão e revogável em Conta e lixeira ou na tela de acesso.
+- O cadastro só é enviado após a confirmação dos termos; contas novas e existentes confirmam a versão atual após autenticação, se não houver registro. Quando e-mail precisa ser confirmado, a primeira entrada pode solicitar a confirmação novamente.
+- `termos.sql` cria a tabela de registros por conta com data do servidor e RLS. A exportação de dados inclui os registros de aceite; eles não podem ser alterados pelo navegador. O fluxo de aceitação é aplicado pela interface; a autorização de acesso ao estoque continua sendo controlada por RLS, não pelo aceite.
+- A preferência opcional é local, não sincronizada entre dispositivos; não há rastreadores de publicidade/analytics nesta versão.
+- A implementação não é certificação de conformidade legal: confirmar controlador, bases legais, retenção, transferências internacionais e atendimento dos direitos antes do uso comercial.
